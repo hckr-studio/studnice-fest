@@ -40,7 +40,7 @@
   {% if not (year | string) in playedYears %}{% set playedYears = (playedYears.push(year | string), playedYears) %}{% endif %}
 {% endfor %}
 {% set playedYears = playedYears | sort(true) %}
-{% set upcoming = slug in event.artists %}
+{% set upcoming = slug in event.artists or slug in (event.unannounced or []) %}
 {# Spotify: odkaz na interpreta, album, skladbu nebo playlist (nebo jen ID interpreta) #}
 {% set sp = (artist.spotify or (artist.links.spotify if artist.links else "") or "") | string %}
 {% set spotifyPath = "" %}

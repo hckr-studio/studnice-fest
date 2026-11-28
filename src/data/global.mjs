@@ -73,6 +73,9 @@ const data = {
     description:
       "Letní hudební festival Studnice Fest je opět tu! V Hlinsku v Čechách se potkáme 30. - 31. 7. 2027",
     artists: ["tata-bojs", "sto-zvirat"],
+    // Kapely s hotovou stránkou /kapely/<slug>/, které ještě nejsou v hero
+    // ani v lineupu. Zveřejnění = přesunout slug odsud do `artists`.
+    unannounced: ["past"],
     stages: {
       main: "Hlavní stage",
       outlook: "Na Vyhlídce",
@@ -446,7 +449,10 @@ data.artistPages = (() => {
     .filter((y) => /^\d{4}$/.test(y))
     .map(Number)
     .sort((a, b) => b - a);
-  const slugs = new Set(data.event.artists);
+  const slugs = new Set([
+    ...data.event.artists,
+    ...(data.event.unannounced ?? [])
+  ]);
   for (const year of years.slice(0, 2)) {
     for (const item of data.history[year]) slugs.add(item.slug ?? item);
   }
