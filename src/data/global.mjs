@@ -72,10 +72,10 @@ const data = {
     location: "Cihelka, Hlinsko v Čechách",
     description:
       "Letní hudební festival Studnice Fest je opět tu! V Hlinsku v Čechách se potkáme 30. - 31. 7. 2027",
-    artists: ["tata-bojs", "sto-zvirat"],
+    artists: ["tata-bojs", "sto-zvirat", "past"],
     // Kapely s hotovou stránkou /kapely/<slug>/, které ještě nejsou v hero
     // ani v lineupu. Zveřejnění = přesunout slug odsud do `artists`.
-    unannounced: ["past"],
+    unannounced: [],
     stages: {
       main: "Hlavní stage",
       outlook: "Na Vyhlídce",
