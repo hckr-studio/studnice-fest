@@ -75,7 +75,7 @@ const data = {
     artists: ["tata-bojs", "sto-zvirat", "past"],
     // Kapely s hotovou stránkou /kapely/<slug>/, které ještě nejsou v hero
     // ani v lineupu. Zveřejnění = přesunout slug odsud do `artists`.
-    unannounced: [],
+    unannounced: ["mutanti-hledaj-vychodisko"],
     stages: {
       main: "Hlavní stage",
       outlook: "Na Vyhlídce",
