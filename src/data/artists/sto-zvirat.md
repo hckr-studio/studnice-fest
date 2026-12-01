@@ -7,6 +7,11 @@ origin: Praha
 videos: ["K8HJNrJS7og", "71qOYGfyi2M"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/4fLCFZWbgAALL8veJBj8lX
+links:
+  web: https://www.stozvirat.cz/
+  instagram: https://www.instagram.com/stozvirat_official/
+  facebook: https://www.facebook.com/stozvirat/
+  youtube: https://www.youtube.com/channel/UCLlmosT9hRThf5DotAPgjYA
 ---
 
 # Sto zvířat

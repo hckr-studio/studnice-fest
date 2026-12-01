@@ -7,6 +7,11 @@ origin: Praha
 videos: ["NgxtvHfjkYs", "3klqyiF8F5Y"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/03nooG8IpNXkgqpPVgWQQn
+links:
+  web: https://tatabojs.cz/
+  instagram: https://www.instagram.com/tatabojs
+  facebook: https://www.facebook.com/tatabojsoficialni
+  youtube: https://www.youtube.com/@tatabojstv
 ---
 
 # Tata Bojs
