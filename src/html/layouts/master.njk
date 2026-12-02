@@ -88,6 +88,49 @@
 
     gtag('config', '{{ analytics.gtmID }}');
   </script>
+  {% if analytics.metaPixelID %}
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '{{ analytics.metaPixelID }}');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent', {content_name: 'Studnice Fest – web'});
+  </script>
+  <script>
+    // Klik na vstupenky: změřit a předat fbclid/UTM z reklamy na NFCtron (jiná doména, jinak se stopa ztratí)
+    (function () {
+      var KEYS = ['fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+      var STORE = 'sf_ad_params';
+      try {
+        var q = new URLSearchParams(location.search), found = {};
+        KEYS.forEach(function (k) { if (q.get(k)) found[k] = q.get(k); });
+        if (Object.keys(found).length) sessionStorage.setItem(STORE, JSON.stringify(found));
+      } catch (e) {}
+      function saved() {
+        try { return JSON.parse(sessionStorage.getItem(STORE) || '{}'); } catch (e) { return {}; }
+      }
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href*="tickets.nfctron.com"]');
+        if (!a) return;
+        if (window.fbq) fbq('trackCustom', 'KlikVstupenky', {link_text: (a.textContent || '').trim().slice(0, 60)});
+        try {
+          var url = new URL(a.href), p = saved();
+          Object.keys(p).forEach(function (k) { if (!url.searchParams.get(k)) url.searchParams.set(k, p[k]); });
+          if (!url.searchParams.get('utm_source')) {
+            url.searchParams.set('utm_source', 'studnicefest.cz');
+            url.searchParams.set('utm_medium', 'web');
+          }
+          a.href = url.toString();
+        } catch (e) {}
+      }, true);
+    })();
+  </script>
+  <!-- End Meta Pixel -->
+  {% endif %}
   {% block head_async_scripts %}{% endblock %}
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#3b4a55" media="(prefers-color-scheme: dark)">
@@ -105,6 +148,10 @@
           style="display:none;visibility:hidden"></iframe>
 </noscript>
 <!-- End Google Tag Manager (noscript) -->
+{% if analytics.metaPixelID %}
+<noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id={{ analytics.metaPixelID }}&ev=PageView&noscript=1"/></noscript>
+{% endif %}
 
 <link property="eventStatus" href="https://schema.org/EventScheduled"/>
 <header>

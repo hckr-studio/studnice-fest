@@ -1,7 +1,9 @@
 const data = {
   title: "STUDNICE FEST 2027",
   analytics: {
-    gtmID: "G-1V8Y40118V"
+    gtmID: "G-1V8Y40118V",
+    // Meta Pixel (dataset "Studnice Fest – web"), stejný jako na NFCtron Tickets
+    metaPixelID: "1493798349349757"
   },
   meta: {
     title: "Studnice fest",
