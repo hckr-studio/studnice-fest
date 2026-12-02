@@ -6,6 +6,11 @@ origin: Šumperk
 videos: ["cZz_pjWdUDg", "K3YWOjx8Vm4"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/1W8rBQyYfBCDGCyBNzQDQU
+links:
+  web: https://www.bytcislo4.cz/
+  instagram: https://www.instagram.com/bytcislo4/
+  facebook: https://www.facebook.com/bytcislo4
+  youtube: https://www.youtube.com/@bytcislo4549
 ---
 
 # Byt číslo 4

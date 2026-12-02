@@ -5,6 +5,8 @@ genre: šanson · punkšanson
 videos: []
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify:
+links:
+  facebook: https://www.facebook.com/jezekvdeci
 ---
 
 # Ježek v deci

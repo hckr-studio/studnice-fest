@@ -6,6 +6,11 @@ origin: Melbourne, Austrálie
 videos: ["WhBoR_tgXCI", "dmYfizTYttI"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/4ucW1LE5T7y7X4jlaKCeVo
+links:
+  web: https://dubfx.com/
+  instagram: https://www.instagram.com/dubfx11/
+  facebook: https://www.facebook.com/dubfx/
+  youtube: https://www.youtube.com/@dubfx
 ---
 
 # Dub FX & Woodnote

@@ -6,6 +6,11 @@ origin: Pardubice
 videos: ["ascEL_ZX60M", "y36wozohRCM"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/1sojChx5H9UtPIVnRgHDGz
+links:
+  web: https://vypsanafixa.cz/
+  instagram: https://www.instagram.com/vypsanafixa/
+  facebook: https://www.facebook.com/vypsanafixa/
+  youtube: https://www.youtube.com/@vypsanafiXaTv
 ---
 
 # Vypsaná fixa

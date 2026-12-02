@@ -8,6 +8,7 @@ videos: ["O_Wv7NiGXz0", "7CorztkIbv4"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/6PwVmRPrwy0am1n3mYlzZt
 links:
+  instagram: https://www.instagram.com/mutantihledajvychodisko/
   facebook: https://www.facebook.com/mutantihledajvychodisko/
   bandcamp: https://mutantihledajvychodisko.bandcamp.com
 ---

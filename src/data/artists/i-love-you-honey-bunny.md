@@ -6,6 +6,10 @@ origin: Praha
 videos: ["BsDMteCTI5Y", "lNA-7oLVXaQ"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/76KsF7zmlGiwXMoxU6HOl9
+links:
+  web: https://linktr.ee/iloveyouhoneybunnyband
+  instagram: https://www.instagram.com/iloveyouhoneybunnyband/
+  facebook: https://www.facebook.com/ILoveYouHoneyBunny/
 ---
 
 # I Love You Honey Bunny

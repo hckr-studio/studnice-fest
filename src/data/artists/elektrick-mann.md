@@ -6,6 +6,11 @@ origin: Valašské Meziříčí
 videos: ["v1eZ--9EFL4", "Rt1GuTM_CBM"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/7MGAMsgLE6gH957avytBmf
+links:
+  web: https://www.elektrickmann.cz/
+  instagram: https://www.instagram.com/elektrickmann/
+  facebook: https://www.facebook.com/elektrickmann/
+  youtube: https://www.youtube.com/@elektrickmannofficial8337
 ---
 
 # Elektrïck Mann

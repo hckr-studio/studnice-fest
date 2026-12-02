@@ -6,6 +6,10 @@ origin: Praha
 videos: ["DMgjX7U90VY", "iRSDl0S9o9w"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/6zhUFqznWunfrf0dK3shcR
+links:
+  instagram: https://www.instagram.com/duklavinohrady/
+  facebook: https://www.facebook.com/duklavinohrady
+  bandcamp: https://dukla.bandcamp.com/
 ---
 
 # Dukla

@@ -5,6 +5,8 @@ genre: swing · jazz · rock · electro
 videos: ["PkyVle48tRo", "HYX4U7ZthZY"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/0GLPfmHCGujAHpsDt5xQkT
+links:
+  facebook: https://www.facebook.com/kapelamrmoss/
 ---
 
 # Mr. Moss

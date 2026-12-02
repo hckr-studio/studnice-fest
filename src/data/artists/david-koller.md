@@ -5,6 +5,11 @@ genre: rock
 videos: ["Dc0khKo_egE", "HuThG1ndHes"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/5lq1tp9zahj157KpMyF8VQ
+links:
+  web: https://www.davidkoller.cz/
+  instagram: https://www.instagram.com/davidkollerofficial/
+  facebook: https://www.facebook.com/DavKoll/
+  youtube: https://www.youtube.com/channel/UCsY5O8EsarVgY9yWjHCyrmQ
 ---
 
 # David Koller

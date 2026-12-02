@@ -5,6 +5,11 @@ genre: pop · písničkářka
 videos: ["o7auqhgjgig", "165ZEK-EvIc"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/7i8cvoz4IkDWbIZ5sMP3y4
+links:
+  web: https://www.barborapolakova.com/
+  instagram: https://www.instagram.com/barbora_polakova_ofiko/
+  facebook: https://www.facebook.com/BarboraPolakovaOfiko/
+  youtube: https://www.youtube.com/channel/UC7qxr9DIGAtCSUg_76-ccSA
 ---
 
 # Barbora Poláková

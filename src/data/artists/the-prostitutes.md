@@ -6,6 +6,11 @@ origin: Praha
 videos: ["cfISAKM-9JY", "mm7Yk3jkSz8"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/45Wjs37C3oR5zIywGHbteV
+links:
+  web: https://theprostitutes.cz/
+  instagram: https://www.instagram.com/pros.titutes/
+  facebook: https://www.facebook.com/theprost/
+  youtube: https://www.youtube.com/@TheProstitutes_band
 ---
 
 # The Prostitutes

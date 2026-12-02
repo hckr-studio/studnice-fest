@@ -5,6 +5,11 @@ genre: indie-electro pop
 videos: ["H2BcMyc9QwY", "lo_Y7KUdDyA"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/6PrQVyCdkVr354Ym1jVfZ1
+links:
+  web: https://www.brixtn.cz/
+  instagram: https://www.instagram.com/brixtn_official/
+  facebook: https://www.facebook.com/brixtnofficial/
+  youtube: https://www.youtube.com/@BrixtnMusic
 ---
 
 # Brixtn

@@ -6,6 +6,11 @@ origin: Praha
 videos: ["zykjQzBflvQ", "_4SXenAiq6Q"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/7B87nnff5Kbl42pSlOjpbm
+links:
+  web: https://www.pragounion.cz/
+  instagram: https://www.instagram.com/pragounion/
+  facebook: https://www.facebook.com/pragounion
+  youtube: https://www.youtube.com/user/PragoPYCO1
 ---
 
 # Prago Union

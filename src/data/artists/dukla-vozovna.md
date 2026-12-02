@@ -5,6 +5,10 @@ image: dukla-vozovna.jpg
 videos: ["wSSApXR-pgg", "c1Ty7azDHyY"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/4bDVwlWNaxn5syR7Si1DEa
+links:
+  web: https://duklavozovna.cz/
+  instagram: https://www.instagram.com/duklavozovna/
+  facebook: https://www.facebook.com/duklavozovna/
 ---
 
 # Dukla Vozovna

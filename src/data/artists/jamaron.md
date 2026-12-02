@@ -5,6 +5,11 @@ genre: rock
 videos: ["7YCmQwPJAS4", "2xgVo3ldrAQ"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/76AUHV7rkMOcbc8bArqTT2
+links:
+  web: https://www.jamaron.cz/
+  instagram: https://www.instagram.com/jamaronofficial/
+  facebook: https://www.facebook.com/jamaronofficial
+  youtube: https://www.youtube.com/channel/UCmvFCdpRthSTmAFEqr3Ygkg
 ---
 
 # Jamaron

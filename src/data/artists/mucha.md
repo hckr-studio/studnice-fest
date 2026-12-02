@@ -5,6 +5,9 @@ genre: rock
 videos: ["goQtQb-U7OI", "D0pbAsYfbM0"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/5i7CrLVeJjBvsTHMeVJH8e
+links:
+  instagram: https://www.instagram.com/mucha_kapela/
+  facebook: https://www.facebook.com/Mucha.kapela/
 ---
 
 # Mucha

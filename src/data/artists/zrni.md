@@ -4,6 +4,11 @@ image: zrni.jpg
 videos: ["l1iDFFHO93w", "gd5hNUQDuyQ"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/25lSouuskuxVFXdJvUhkJX
+links:
+  web: https://zrni.cz/
+  instagram: https://www.instagram.com/zrni_official/
+  facebook: https://www.facebook.com/kapelazrni
+  youtube: https://www.youtube.com/user/ZRNI00
 ---
 
 # Zrní

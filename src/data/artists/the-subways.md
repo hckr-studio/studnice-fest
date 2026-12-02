@@ -6,6 +6,10 @@ origin: Velká Británie
 videos: ["lLZvJ_rtZO8", "XhDFHVQ8cW0"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/4BntNFyiN3VGG4hhRRZt9d
+links:
+  web: https://www.thesubways.net/
+  instagram: https://www.instagram.com/thesubways/
+  facebook: https://www.facebook.com/thesubways/
 ---
 
 # The Subways

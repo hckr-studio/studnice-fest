@@ -5,6 +5,11 @@ genre: písničkář
 videos: ["p3y4XQ4B4Vw", "iJNUTZO7WI4"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/5YmH8W9CJRTj4LKg6qyYtE
+links:
+  web: https://pokac.cz/
+  instagram: https://www.instagram.com/pokacovo_instac/
+  facebook: https://www.facebook.com/POKACmusic/
+  youtube: https://www.youtube.com/channel/UCDEW2psJxrMGqvjv-xTSspQ
 ---
 
 # Pokáč

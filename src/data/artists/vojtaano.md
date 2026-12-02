@@ -5,6 +5,9 @@ genre: písničkář · hip hop · reggae
 videos: ["RoekL9RJdPo", "Hu9Md33qxk0"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify: https://open.spotify.com/artist/2wHicAG4gMIseKmYuPUcIw
+links:
+  instagram: https://www.instagram.com/vojtaano.zavesky/
+  facebook: https://www.facebook.com/Vojtaano84
 ---
 
 # Vojtaano

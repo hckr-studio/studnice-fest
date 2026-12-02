@@ -11,6 +11,7 @@ links:
   instagram: https://www.instagram.com/past.praha/
   facebook: https://www.facebook.com/pastpraha
   youtube: https://www.youtube.com/@pastpraha
+  bandcamp: https://pastpraha.bandcamp.com/
 ---
 
 # P/\ST

@@ -5,6 +5,8 @@ genre: písničkářka
 videos: ["2pS0zeCNn38"]
 # Spotify – odkaz na profil interpreta (Sdílet → Kopírovat odkaz); přehrávač ukáže top skladby
 spotify:
+links:
+  instagram: https://www.instagram.com/mucha_nikola/
 ---
 
 # Nikola Mucha
