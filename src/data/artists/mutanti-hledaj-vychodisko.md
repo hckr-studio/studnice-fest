@@ -1,6 +1,6 @@
 ---
 image: mutanti-hledaj-vychodisko.jpg
-heroLevel: 2
+heroLevel: 3
 genre: alternativní rap · elektronika
 origin: Praha
 # YouTube videa: ID z odkazu youtube.com/watch?v=… (první nejsledovanější, druhé novější)
