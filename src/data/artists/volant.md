@@ -7,6 +7,7 @@ videos: ["Ll8B0d5mi9Y", "ppKoyg1k2TI"]
 spotify: https://open.spotify.com/artist/6rPwkqIhsHQuhIEatC6cL4
 links:
   facebook: https://www.facebook.com/volantpunk/
+  youtube: https://www.youtube.com/channel/UCTQvV-gSA7jb4l6J9MiOd-A
 ---
 
 # Volant

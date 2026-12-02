@@ -9,6 +9,7 @@ links:
   web: https://duklavozovna.cz/
   instagram: https://www.instagram.com/duklavozovna/
   facebook: https://www.facebook.com/duklavozovna/
+  youtube: https://www.youtube.com/@duklavozovnaTV
 ---
 
 # Dukla Vozovna
