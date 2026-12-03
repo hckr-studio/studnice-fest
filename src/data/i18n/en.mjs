@@ -84,10 +84,11 @@ export default (data) => ({
     intro: ({ url }) =>
       `Tickets for ${data.dateRange("en")} are on sale now
           at&nbsp;<a href="${url}">NFCtron</a>.`,
-    onsite: "At the gate",
+    onsite: "On site",
     days: (n) => `${n}-day`,
-    wave: (n) => `Release&nbsp;${n}`,
-    single: "&nbsp;ticket&nbsp;<br>&nbsp;",
+    // Two lines on the card, like the Czech „3. vlna vstupenek“
+    wave: (n) => `${ordinal(n)}&nbsp;ticket release`,
+    single: "&nbsp;admission&nbsp;<br>&nbsp;",
     buy: "Buy",
     soldOut: "Sold out",
     parking: "Parking",
