@@ -1,0 +1,337 @@
+{#- Úvodní stránka pro obě jazykové verze (index.njk = česky, en/index.njk = anglicky).
+    Texty jsou v src/data/i18n/*.mjs (proměnná `t`), fakta v src/data/global.mjs. -#}
+{% extends "layouts/master.njk" %}
+{% set bodyClass = "is-hp" %}
+{% set alternates = { cs: "/", en: "/en/" } %}
+{% set bodySchema = "Festival" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block head %}
+  <link rel="canonical" href="{{ t.homeUrl | resolveUrl(meta.url) }}">
+  <meta name="description" content="{{ t.description }}">
+  <meta property="fb:app_id" content="117540538260775">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" property="og:title" content="{{ title }}">
+  <meta name="twitter:description" property="og:description" content="{{ t.description }}">
+  <meta property="og:locale" content="{{ t.ogLocale }}">
+  <meta name="twitter:image" property="og:image" content="{{ "og-image.jpg" | assetUrl("images") }}">
+  <meta property="og:site_name" content="{{ event.name }}">
+{% endblock %}
+
+{% block content %}
+  {% set small = collections.images[hero["bg-small"]] %}
+  {% set medium = collections.images[hero["bg-medium"]] %}
+  {% set big = collections.images[hero["bg-big"]] %}
+  <div class="hero" id="header" role="region" aria-label="{{ t.home.heroLabel }}" style="--lqip: {{ small.metadata.lqip }}">
+    <style>
+      .hero {
+        --lqip-small: {{ small.metadata.lqip }};
+        --lqip-medium: {{ medium.metadata.lqip }};
+        --lqip-big: {{ big.metadata.lqip }};
+        --hero-bg-small: image-set(
+          "{{ small.public_id | cloudinaryUrl({dpr:1,width:480}) }}" 1x,
+          "{{ small.public_id | cloudinaryUrl({dpr:1.5,width:480}) }}" 1.5x,
+          "{{ small.public_id | cloudinaryUrl({dpr:2,width:480}) }}" 2x
+        );
+        --hero-bg-medium: image-set(
+          "{{ medium.public_id | cloudinaryUrl({dpr:1,width:1280}) }}" 1x,
+          "{{ medium.public_id | cloudinaryUrl({dpr:1.5,width:1280}) }}" 1.5x,
+          "{{ medium.public_id | cloudinaryUrl({dpr:2,width:1280}) }}" 2x
+        );
+        --hero-bg-big: image-set(
+          "{{ big.public_id | cloudinaryUrl({dpr:1}) }}" 1x,
+          "{{ big.public_id | cloudinaryUrl({dpr:1.5}) }}" 1.5x,
+          "{{ big.public_id | cloudinaryUrl({dpr:2}) }}" 2x
+        );
+      }
+    </style>
+    <hgroup>
+      {% if t.hero.heading %}<h2>{{ t.hero.heading | safe }}</h2>{% endif %}
+    </hgroup>
+    <section>
+      <ol>
+        {% for key in event.artists %}
+          {% set artist = collections.artists[key] %}
+          {% if artist.heroLevel %}
+            <li
+              data-level="{{ artist.heroLevel | safe }}">{# <a href="#{{ key }}"> #}{{ artist.title | safe }}{# </a> #}</li>
+          {% endif %}
+        {% endfor %}
+        {% if t.moreSoon %}
+          <li class="hero__more">{{ t.moreSoon }}</li>
+        {% endif %}
+      </ol>
+      {% if t.hero.text %}<p>{{ t.hero.text }}</p>{% endif %}
+      <div>
+        <a href="{{ tickets.url }}{{ t.ticketsQuery }}" class="cta">{{ t.hero.cta }}</a>
+      </div>
+      {% if t.hero.footer %}<p>{{ t.hero.footer }}</p>{% endif %}
+    </section>
+  </div>
+  <main>
+    {% if vibe.visible %}
+      <section class="vibe" id="video">
+        <header>
+          <h2>{{ t.vibe.heading }}</h2>
+          {% if t.vibe.text %}<p class="vibe__lead">{{ t.vibe.text | processTypography(t.typoLocale) }}</p>{% endif %}
+        </header>
+        {% if vibe.video %}
+          <figure class="vibe__video">
+            <lite-youtube videoid="{{ vibe.video.id }}" params="hl={{ t.lang }}&amp;modestbranding=1"
+                          title="{{ t.vibe.video.title }}" class="responsive"></lite-youtube>
+            {% if t.vibe.video.caption %}<figcaption>{{ t.vibe.video.caption }}</figcaption>{% endif %}
+          </figure>
+        {% endif %}
+      </section>
+    {% endif %}
+    {% if info.visible %}
+      <section id="informace-a-upozorneni">
+        <header>
+          <h2>{{ t.home.info.heading }}</h2>
+        </header>
+        <article>
+          {{ t.home.info.text | safe }}
+          <p>
+            <a href="{{ t.infoUrl }}" class="cta">{{ t.home.info.cta }}</a>
+          </p>
+        </article>
+      </section>
+    {% endif %}
+    {% if lineup.visible %}
+      <section class="lineup" id="harmonogram">
+        <header>
+          <h2>{{ t.home.schedule.heading }}</h2>
+        </header>
+        <p>{{ t.home.schedule.text | safe }}</p>
+        <div class="lineup__days">
+          {% macro lineupItem(item) %}
+            {% set artist = collections.artists[item.slug] %}
+            <div class="lineup__item" data-artist-id="{{ item.slug }}">
+              <time datetime="{{ item.date }}T{{ item.time }}:00.000+02:00">{{ item.time }}</time>
+              <strong>{{ (artist.title or item.title) | safe }}</strong>
+              <small class="{{ item.stage }}">{{ t.stages[item.stage] }}</small>
+            </div>
+          {% endmacro %}
+          {% if lineup.thursday %}
+            <div>
+              <h3>{{ dayTitle(lineup.thursday, t.locale) }}</h3>
+              {% for item in lineup.thursday.schedule %}
+                {{ lineupItem(item) }}
+              {% endfor %}
+            </div>
+          {% endif %}
+          <div>
+            <h3>{{ dayTitle(lineup.friday, t.locale) }}</h3>
+            {% for item in lineup.friday.schedule %}
+              {{ lineupItem(item) }}
+            {% endfor %}
+          </div>
+          <div>
+            <h3>{{ dayTitle(lineup.saturday, t.locale) }}</h3>
+            {% for item in lineup.saturday.schedule %}
+              {{ lineupItem(item) }}
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
+    <section class="artists-list" id="vystoupi">
+      <header id="bands">
+        <h2>{{ t.lineupHeading }}</h2>
+      </header>
+      {% set tss = timeslots(lineup) %}
+      {% for key in event.artists %}
+        {% set artist = collections.artists[key] %}
+        {% set image = collections.images["artists/" + artist.image] %}
+        {% set metadata =  image.metadata %}
+        {% set ts = tss.get(key) %}
+        <article class="artists-list__item" id="{{ key }}" data-level="{{ artist.heroLevel }}">
+          <a {% if key in artistPages %}href="/kapely/{{ key }}/" {% endif %}class="artists-list__link">
+          <h3>{{ artist.title | safe }}</h3>
+          <img src="{{ image.public_id | cloudinaryUrl(ar=1,crop="fill",gravity="auto") }}" alt=""
+               style="{% if metadata.lqip %}--lqip:{{ metadata.lqip }}{% endif %}"
+               width="296" height="296" loading="lazy"
+               sizes="(min-width: 840px) 296px, 88.43vw">
+          </a>
+        </article>
+      {% endfor %}
+      {% if t.moreSoon %}
+        <p class="artists-list__more">{{ t.moreSoon }}</p>
+      {% endif %}
+    </section>
+    {# Novinky jsou z Facebooku jen česky – v anglické verzi se nezobrazují. #}
+    {% if lang == "cs" %}
+    <section class="news-list" id="novinky">
+      <header id="news">
+        <h2>{{ t.home.news.heading }}</h2>
+      </header>
+      {% for post in filterNews(collections.news) | take(5) %}
+        {% set image =  collections.images[post.image] %}
+        {% set metadata =  image.metadata %}
+        <article>
+          <a href="/novinky/#{{ post.time }}">
+            <time datetime="{{ post.time }}">{{ post.time | formatDate }}</time>
+            {% if image %}
+              <img alt="" width="462" height="462" loading="lazy"
+                   style="{% if metadata.lqip %}--lqip:{{ metadata.lqip }}{% endif %}"
+                   sizes="(min-width: 840px) 462px, 88.43vw"
+                   src="{{ image["public_id"] | cloudinaryUrl({ crop: 'fill', ar: 1.0 }) }}">
+            {% endif %}
+          </a>
+          {% markdown %}
+            {{ post.text | removeHashtags }}
+
+            {% if post.likes %}{{ t.home.news.likes }}&nbsp;
+              <data value="{{ post.likes }}">{{ post.likes }}×</data>{% endif %}
+          {% endmarkdown %}
+        </article>
+      {% endfor %}
+      <a href="/novinky/" class="cta">{{ t.home.news.all }}</a>
+    </section>
+    {% endif %}
+    <section id="vstupenky">
+      <header id="info">
+        <h2>{{ t.tickets.heading }}</h2>
+      </header>
+      {% set fStart = festivalDay(event.startDate) %}
+      {% set fEnd = festivalDay(event.endDate, true) %}
+      <p>{{ t.tickets.intro({ year: fStart.year, start: fStart, end: fEnd, url: tickets.url + t.ticketsQuery }) | safe }}</p>
+
+      <div class="tickets__list">
+        {% for wave, items in tickets.waves %}
+          {% set isCurrentWave = (tickets.currentWave == wave) %}
+          {% set isOnsite = (wave == "onsite") %}
+          {# show only past and current waves #}
+          {% if wave <= tickets.currentWave %}
+            {% if isOnsite %}
+              <div class="tickets__item tickets__item--onsite">
+                <h3>{{ t.tickets.onsite }}</h3>
+                {% for ticket in items %}
+                  <p>{{ t.tickets.days(ticket.days) }}</p>
+                  <p>{{ formatNumber(ticket.price, t.locale) }}&nbsp;{{ t.tickets.currency }}</p>
+                {% endfor %}
+              </div>
+            {% else %}
+              {% for ticket in items %}
+                <div
+                  class="tickets__item {{ "tickets__item--disabled" if not isCurrentWave }} {{ "tickets__item--oneday" if ticket.days == 1 }}">
+                  <a href="{{ tickets.url }}{{ t.ticketsQuery }}#{{ ticket.id | urlencode }}">
+                    <h3>{{ t.tickets.days(ticket.days) }}</h3>
+                    <p>{% if ticket.days > 1 %}{{ t.tickets.wave(wave) | safe }}{% else %}{{ t.tickets.single | safe }}{% endif %}</p>
+                    <p>{{ formatNumber(ticket.price, t.locale) }}&nbsp;{{ t.tickets.currency }}</p>
+                    {% if isCurrentWave %}
+                      <a href="{{ tickets.url }}{{ t.ticketsQuery }}#{{ ticket.id | urlencode }}" class="button">{{ t.tickets.buy }}</a>
+                    {% else %}
+                      <a href="" class="button">{{ t.tickets.soldOut }}</a>
+                    {% endif %}
+                  </a>
+                </div>
+              {% endfor %}
+              {% if isCurrentWave and tickets.parking %}
+                {% for parking in tickets.parking %}
+                  <div class="tickets__item tickets__item--parking {{ "tickets__item--disabled" if parking.soldOut }}">
+                    <a href="{{ tickets.url }}{{ t.ticketsQuery }}#{{ parking.id | urlencode }}">
+                      <h3>{{ t.tickets.parking }}</h3>
+                      <p>{{ (parking["name_" + lang] or parking.name) | processTypography(t.typoLocale) }}</p>
+                      <p>{{ formatNumber(parking.price, t.locale) }}&nbsp;{{ t.tickets.currency }}</p>
+                      {% if parking.soldOut %}
+                        <a href="" class="button">{{ t.tickets.soldOut }}</a>
+                      {% else %}
+                      <a href="{{ tickets.url }}{{ t.ticketsQuery }}#{{ parking.id| urlencode }}" class="button">{{ t.tickets.buy }}</a>
+                      {% endif %}
+                    </a>
+                  </div>
+                {% endfor %}
+              {% endif %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="tickets__free">
+        <p>{{ t.tickets.free(practical.freeEntryHeight) | safe }}</p>
+      </div>
+
+      <svg width="0" height="0">
+        <mask id="ticket-shape">
+          <path
+            d="m1.32,55.997 q-0.16,0,-0.32,0.003 v-55 h147 v55.003 c-8.143,0.17,-14.7,6.834,-14.7,15.017 s6.557,14.846,14.7,15.016 v61.96 h-147 v-61.964 q0.16,0.003,0.32,0.003 c8.29,0,15.019,-6.73,15.019,-15.02 s-6.73,-15.02,-15.02,-15.02"
+            fill="green"/>
+        </mask>
+      </svg>
+    </section>
+
+    <article id="mapa">
+      <header>
+        <h2>{{ t.map.heading }}</h2>
+      </header>
+      <p>{{ t.map.text(festivalDay(event.startDate).year) | safe }}</p>
+      <div id="map" class="smap"></div>
+    </article>
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  {% if vibe.visible and vibe.video %}
+    <script type="module" src="{{ "vibe.js" | assetUrl("esm") }}"></script>
+  {% endif %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin defer></script>
+  <script type="module">
+    import { html } from "https://unpkg.com/uhtml@4.7.0/node.js";
+
+    document.head.appendChild(html`
+      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+            integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin>`);
+
+    const map = L.map("map", {
+      center: [49.752936007489765, 15.930369570851326],
+      zoom: 16
+    });
+    // TODO: proxy via functions and keep it in cache for 1 day
+    L.tileLayer("https://www.studnicefest.cz/map/{z}-{x}-{y}", {
+      minZoom: 0,
+      maxZoom: 19,
+      detectRetina: true,
+      attribution: `<a href="https://api.mapy.cz/copyright" target="_blank">&copy; Seznam.cz a.s. a další</a>`,
+    }).addTo(map);
+    const LogoControl = L.Control.extend({
+      options: { position: "bottomleft" },
+      onAdd(map) {
+        return html`
+          <div>
+            <a href="https://mapy.cz/" target="_blank" @click=${e => e.stopPropagation()}>
+              <img alt="Mapy.cz" src="https://api.mapy.cz/img/api/logo.svg" loading="lazy"></a>
+          </div>
+        `;
+      },
+    })
+    new LogoControl().addTo(map);
+    const poiArealIcon = L.icon({
+      iconUrl: "{{ "poi-areal.svg" | assetUrl("images") }}",
+      iconSize: [37, 46],
+      iconAnchor: [18, 38],
+    });
+    L.marker([49.753234071335086, 15.930165722966194], {
+      alt: "A",
+      title: "{{ t.map.venue }}",
+      icon: poiArealIcon
+    }).addTo(map);
+
+    const poiParkingIcon = L.icon({
+      iconUrl: "{{ "poi-parking.svg" | assetUrl("images") }}",
+      iconSize: [37, 46],
+      iconAnchor: [18, 38],
+    });
+    L.marker([49.7526861, 15.9341575], { alt: "P", title: "{{ t.map.parking }}", icon: poiParkingIcon }).addTo(map);
+
+    const poiTentsIcon = L.icon({
+      iconUrl: "{{ "poi-tents.svg" | assetUrl("images") }}",
+      iconSize: [37, 46],
+      iconAnchor: [18, 38],
+    });
+    L.marker([49.7529775, 15.9336425], { alt: "S", title: "{{ t.map.tents }}", icon: poiTentsIcon }).addTo(map);
+  </script>
+{% endblock %}

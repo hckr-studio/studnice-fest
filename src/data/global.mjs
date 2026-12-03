@@ -1,3 +1,9 @@
+import cs from "./i18n/cs.mjs";
+import en from "./i18n/en.mjs";
+
+// Ročník festivalu – používá se v textech (česky i anglicky).
+const EDITION = 21;
+
 const data = {
   title: "STUDNICE FEST 2027",
   analytics: {
@@ -11,7 +17,7 @@ const data = {
   },
   hero: {
     heading: "",
-    text: "21. ročník festivalu",
+    text: `${EDITION}. ročník festivalu`,
     cta: "Koupit si vstupenky",
     footer: "#VidimeSeVLese",
     "bg-big": "hero-bg-big.avif",
@@ -66,14 +72,43 @@ const data = {
       [1, [{ days: 2, price: 850 }]]
     ]
   },
+  // Praktické informace pro stránku Důležité informace (/informace/, /en/info/).
+  // Hodnoty jsou z ročníku 2026 – před zveřejněním (info.visible: true)
+  // zkontrolovat a aktualizovat.
+  practical: {
+    venueMapUrl: "https://maps.app.goo.gl/3u582mbjLMaMM3Uj6",
+    gps: {
+      lat: 49.753332,
+      lng: 15.930372,
+      dms: `49°45'12.0"N 15°55'49.3"E`
+    },
+    trainStation: "Hlinsko v Čechách",
+    // Platby na festivalu (NFCtron Pass) a oficiální bazar vstupenek
+    passUrl:
+      "https://pass.nfctron.com/event/eupathia/studnice-fest-2027/overview",
+    marketUrl:
+      "https://tickets.nfctron.com/market/eupathia/studnice-fest-2027?locale=cs&organizerSlug=eupathia&eventSlug=studnice-fest-2027",
+    parking: { presale: 200, onsite: 250 },
+    cupDeposit: 50,
+    // Otevření areálu; weekday: 4 = čtvrtek, 5 = pátek, 6 = sobota
+    gateHours: [
+      { weekday: 4, from: "18:00", to: "1:00" },
+      { weekday: 5, from: "8:00", to: "2:30" },
+      { weekday: 6, from: "8:00", to: "2:30" }
+    ],
+    breakfast: { from: "9", to: "11" },
+    freeEntryHeight: 150
+  },
   event: {
     name: "Studnice Fest",
+    edition: EDITION,
     startDate: new Date("2027-07-30T15:00:00+02:00"),
     // Konec = noc po posledním dni (např. sobota 31. 7. → neděle 1. 8. 3:00)
     endDate: new Date("2027-08-01T03:00:00+02:00"),
     location: "Cihelka, Hlinsko v Čechách",
-    description:
-      "Letní hudební festival Studnice Fest je opět tu! V Hlinsku v Čechách se potkáme 30. - 31. 7. 2027",
+    // Popis pro vyhledávače a sdílení – termín se doplní sám (viz dateRange).
+    description: (dates) =>
+      `Letní hudební festival Studnice Fest je opět tu! V Hlinsku v Čechách se potkáme ${dates}`,
     artists: ["tata-bojs", "sto-zvirat", "past", "mutanti-hledaj-vychodisko"],
     // Kapely s hotovou stránkou /kapely/<slug>/, které ještě nejsou v hero
     // ani v lineupu. Zveřejnění = přesunout slug odsud do `artists`.
@@ -300,11 +335,10 @@ const data = {
   },
   lineup: {
     visible: false,
-    heading: "Na 21. ročníku vystoupí",
+    heading: `Na ${EDITION}. ročníku vystoupí`,
     // Doplněk za ohlášené kapely (hero + Kdo vystoupí). Prázdný řetězec = skryto.
     moreSoon: "a brzy další…",
     thursday: {
-      title: "Čtvrtek 23. 7.",
       schedule: [
         {
           date: "2026-07-23",
@@ -317,7 +351,6 @@ const data = {
       ]
     },
     friday: {
-      title: "Pátek 24. 7.",
       schedule: [
         {
           date: "2026-07-24",
@@ -362,7 +395,6 @@ const data = {
       ]
     },
     saturday: {
-      title: "Sobota 25. 7.",
       schedule: [
         { date: "2026-07-25", time: "11:50", stage: "main", slug: "mr-moss" },
         {
@@ -435,13 +467,75 @@ const data = {
     };
   },
 
-  formatNumber(n) {
-    return Intl.NumberFormat("cs").format(n);
+  formatNumber(n, locale = "cs") {
+    return Intl.NumberFormat(locale).format(n);
+  },
+  // Nadpis dne v programu, odvozený z data prvního vystoupení dne
+  // („Pátek 24. 7.“ / „Friday 24 July“).
+  dayTitle(day, locale = "cs") {
+    const d = new Date(`${day.schedule[0].date}T12:00:00+02:00`);
+    const parts = Object.fromEntries(
+      new Intl.DateTimeFormat(locale, {
+        timeZone: "Europe/Prague",
+        weekday: "long",
+        day: "numeric",
+        month: locale === "cs" ? "numeric" : "long"
+      })
+        .formatToParts(d)
+        .map((p) => [p.type, p.value])
+    );
+    const weekday = parts.weekday[0].toUpperCase() + parts.weekday.slice(1);
+    return locale === "cs"
+      ? `${weekday} ${parts.day}. ${parts.month}.`
+      : `${weekday} ${parts.day} ${parts.month}`;
+  },
+  monthName(month, locale = "cs") {
+    return new Intl.DateTimeFormat(locale, { month: "long" }).format(
+      new Date(2000, month - 1, 15)
+    );
   },
   filterNews(news) {
     const excluded = new Set(this.ctx.newsList.exclude);
     return news.filter(({ url }) => !excluded.has(url));
   }
+};
+
+// Termín festivalu jako text: „30. - 31. 7. 2027“ / „30–31 July 2027“.
+data.dateRange = (locale = "cs") => {
+  const s = festivalDay(data.event.startDate);
+  const e = festivalDay(data.event.endDate, true);
+  if (locale === "cs") {
+    const start = s.month === e.month ? `${s.day}.` : `${s.day}. ${s.month}.`;
+    return `${start} - ${e.day}. ${e.month}. ${e.year}`;
+  }
+  const month = (m) => data.monthName(m, locale);
+  return s.month === e.month
+    ? `${s.day}–${e.day} ${month(e.month)} ${e.year}`
+    : `${s.day} ${month(s.month)} – ${e.day} ${month(e.month)} ${e.year}`;
+};
+data.event.description = data.event.description(data.dateRange("cs"));
+
+// Vstupenky aktuální vlny a na místě – pro texty (informace CZ/EN).
+data.tickets.current =
+  data.tickets.waves.find(([wave]) => wave === data.tickets.currentWave)?.[1] ??
+  [];
+data.tickets.onsite =
+  data.tickets.waves.find(([wave]) => wave === "onsite")?.[1] ?? [];
+
+// Texty webu podle jazyka. Fakta (termín, ceny, lineup, odkazy…) jsou jen
+// tady v global.mjs; ve slovnících src/data/i18n/*.mjs jsou jen texty.
+// Česká verze přebírá texty hero/vibe/lineup přímo z dat výše.
+data.i18n = {
+  cs: {
+    ...cs,
+    hero: data.hero,
+    vibe: data.vibe,
+    lineupHeading: data.lineup.heading,
+    moreSoon: data.lineup.moreSoon,
+    stages: data.event.stages,
+    description: data.event.description
+  },
+  en: en(data)
 };
 
 // Kapely, které mají stránku s detailem (/kapely/<slug>/): poslední dva

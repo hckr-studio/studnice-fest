@@ -1,10 +1,11 @@
+{# Ceny, termíny a odkazy se doplňují z src/data/global.mjs – v textu je nepřepisovat. #}
 ### Podrobněji ke vstupenkám
 
-- Vstupenky jsou stále dostupné v [předprodeji](https://tickets.nfctron.com/event/eupathia/studnice-fest-2026) za 1240 Kč 3-denní a 890 Kč 1-denní.
-- Na místě vstupenky budou (pokud se nevyprodají předem) za 1290 Kč (celofestivalové) a na jeden den za 990 Kč. Nyní je prodáno cca 90 % celofestivalových vstupenek a do vyprodání budou dostupné v síti NFCtron.
+- Vstupenky jsou stále dostupné v [předprodeji]({{ tickets.url }}) za {% for tk in tickets.current %}{{ formatNumber(tk.price) }} Kč {{ tk.days }}-denní{% if not loop.last %} a {% endif %}{% endfor %}.
+- Na místě vstupenky budou (pokud se nevyprodají předem) za {% for tk in tickets.onsite %}{{ formatNumber(tk.price) }} Kč {% if tk.days > 1 %}({{ tk.days }}-denní){% else %}na jeden den{% endif %}{% if not loop.last %} a {% endif %}{% endfor %}. Nyní je prodáno cca 90 % celofestivalových vstupenek a do vyprodání budou dostupné v síti NFCtron.
 - Nedoporučujeme kupovat vstupenky mimo oficiální předprodej (na vstupenku se stejným kódem bude vpuštěn pouze návštěvník, který ji
-  předloží jako první). Případně doporučujeme využít oficiální [NFCtron Tickets Market](https://tickets.nfctron.com/market/eupathia/studnice-fest-2026?locale=cs&organizerSlug=eupathia&eventSlug=studnice-fest-2026)
-- Vstup zdarma pro děti do 150 cm, ZTP a obyvatele Studnic u Hlinska (po předložení platného OP).
+  předloží jako první). Případně doporučujeme využít oficiální [NFCtron Tickets Market]({{ practical.marketUrl }})
+- Vstup zdarma pro děti do {{ practical.freeEntryHeight }} cm, ZTP a obyvatele Studnic u Hlinska (po předložení platného OP).
 
 ### Extra čtvrteční večírek
 - Na čtvrteční večírek můžete přijít s jakoukoliv platnou vstupenkou na letošní Studnici (celofestivalová/jednodenní).
@@ -14,12 +15,12 @@
 
 ### Doprava
 
-- Festival se koná v areálu [Cihelka](https://maps.app.goo.gl/3u582mbjLMaMM3Uj6) u Hlinska v Čechách.
+- Festival se koná v areálu [Cihelka]({{ practical.venueMapUrl }}) u Hlinska v Čechách.
 - Pokud pojedete autem, jeďte z Hlinska směrem na Kameničky.
 - Pokud pojedete vlakem, tak cílovou stanici.
   volte [Hlinsko v Čechách](https://jizdnirady.idnes.cz/vlaky/spojeni/?f=&t=Hlinsko+v+%c4%8cech%c3%a1ch&fc=1&tc=100003&submit=false)
 - Z vlakového nádraží jsou to necelé 3 km, vyhněte se hlavní silnici 343 mimo Hlinsko a vezměte to přes Rataje.
-- GPS souřadnice: 49°45'12.0"N 15°55'49.3"E (49.753332, 15.930372)
+- GPS souřadnice: {{ practical.gps.dms | safe }} ({{ practical.gps.lat }}, {{ practical.gps.lng }})
 
 ### Parkování a stanování
 
@@ -32,12 +33,12 @@
   ostatním návštěvníkům.
 - Parkování na místě bude organizováno pořadateli, dbejte prosím jejich instrukcí a doporučení.
 - Přímo u areálu je parkování zakázáno (bude sloužit pouze pro kapely, stánkaře a pořadatele).
-- Stanování je zdarma, parkování za 200 Kč v [předprodeji](https://tickets.nfctron.com/event/eupathia/studnice-fest-2026), 250 Kč na místě (platba v hotovosti) - dostanete samolepku na sklo.
+- Stanování je zdarma, parkování za {{ practical.parking.presale }} Kč v [předprodeji]({{ tickets.url }}), {{ practical.parking.onsite }} Kč na místě (platba v hotovosti) - dostanete samolepku na sklo.
 - Nově jsme domluvili možnost sprch v rámci [fotbalového hřiště v Hlinsku](https://mapy.com/s/barufasalu) což je něco málo přes 2 km - přesné info, mapu a podmínky ještě upřesníme. Předběžně budou pro nás sprchy dostupné v pátek 10–13h a v sobotu 13–15h (po skončení fotbalového zápasu).
 
 ### Platby v rámci areálu
 
-Letošní Studnice bude typicky “cashless” se systémem NFCtron. A kredit si můžete samozřejmě [dobít předem](https://pass.nfctron.com/event/eupathia/studnice-fest-2026/overview), pokud jste tak už neudělali. Všechny transakce vč. náramku jsou zcela zdarma! Nově bude i možnost si dobít náramek v aplikaci NFCtron platební kartou a nemusíte tak vůbec na dobíjecí místo. 
+Letošní Studnice bude typicky “cashless” se systémem NFCtron. A kredit si můžete samozřejmě [dobít předem]({{ practical.passUrl }}), pokud jste tak už neudělali. Všechny transakce vč. náramku jsou zcela zdarma! Nově bude i možnost si dobít náramek v aplikaci NFCtron platební kartou a nemusíte tak vůbec na dobíjecí místo. 
 
 #### Jak to typicky probíhá?
 
@@ -58,7 +59,7 @@ budete potřebovat stále hotovost!
 
 ### Vstup do areálu
 
-- Areál bude otevřen od čtvrtka od 18:00 do 1:00, v pátek a sobotu od 8:00 do 2:30.
+- Areál bude otevřen: {% for h in practical.gateHours %}{{ t.info.weekdays[h.weekday] }} {{ h.from }}–{{ h.to }}{% if not loop.last %}, {% endif %}{% endfor %}.
 - Zákaz vnášení skla, zbraní a dalších nebezpečných předmětů.
 - Zákaz vnášení hořlavin, pyrotechnických předmětů či otevřeného ohně.
 - Zákaz vstupu se psy.
@@ -73,10 +74,10 @@ budete potřebovat stále hotovost!
 - Točit se bude Chotěboř 11 NA.EX z nedalekého pivovaru a opět bude navíc Amercian Pale Ale z pivovaru Clock.
 - Mimo jiné bude dostupné i točené nealko pivo (ochucené i neochucené) a těšit se můžete také na cider a nealko Krystuse od Clocka.
 - Standardem je již Lesní bar s kvalitními drinky (i nealko), prémiovými rumy, giny a whisky.
-- Snídaně - tradičně se můžete těšit na snídaně, které budou k dispozici v areálu v pátek a sobotu ráno od 9 do 11
+- Snídaně - tradičně se můžete těšit na snídaně, které budou k dispozici v areálu v pátek a sobotu ráno od {{ practical.breakfast.from }} do {{ practical.breakfast.to }}
   hodin. Budete si moct dát english breakfast, palačinky, polévku, párečky či koláče a vše zapít výbornou kávou z Café
   Biograf. Neváhejte tedy nastartovat sobotu pořádnou snídaní!
-- Kelímky budou vratné NickNack s klipem a zálohované 50 Kč
+- Kelímky budou vratné NickNack s klipem a zálohované {{ practical.cupDeposit }} Kč
 - V areálu nebudou dostupné cigarety.
 - Platby v areálu budou probíhat v rámci bezkontaktního systému NFCtron viz platby v areálu.
   

@@ -1,6 +1,11 @@
 {%- from "macros/helpers.njk" import sprite, spriteTarget -%}
+{#- Jazyk stránky nastavuje stránka (`{% set lang = "en" %}`), výchozí je čeština.
+    `t` = texty daného jazyka ze src/data/i18n/*.mjs. -#}
+{%- set lang = lang or "cs" -%}
+{%- set t = i18n[lang] -%}
+{%- set otherLang = t.switchLang.lang -%}
 <!doctype html>
-<html lang="cs">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   {% block head_pragma %}
@@ -139,6 +144,12 @@
   <meta name="generator" content="{{ generator or '@hckr_/blendid - static site generator and assets pipeline' }}">
   <meta name="author" content="https://hckr.studio/">
   {% include "shared/app-icons.html" %}
+  {% if alternates %}
+    {% for code, href in alternates %}
+    <link rel="alternate" hreflang="{{ code }}" href="{{ href | resolveUrl(meta.url) }}">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ alternates.cs | resolveUrl(meta.url) }}">
+  {% endif %}
   {% block head %}{% endblock %}
 </head>
 <body vocab="https://schema.org" typeof="{{ bodySchema }}" class="{{ bodyClass }}">
@@ -156,7 +167,7 @@
 <link property="eventStatus" href="https://schema.org/EventScheduled"/>
 <header>
   <h1 property="name">
-    <a href="/" title="Přejít na hlavní stránku">
+    <a href="{{ t.homeUrl }}" title="{{ t.header.logoTitle }}">
       {% set logoId = "logo" %}
       {% include "shared/logo.svg" %}
     </a>
@@ -165,14 +176,20 @@
     <p class="header__time">
       {% set fStart = festivalDay(event.startDate) %}
       {% set fEnd = festivalDay(event.endDate, true) %}
+      {% if lang == "cs" %}
       <time property="startDate" datetime="{{ event.startDate.toISOString() }}">{{ fStart.day }}.{% if fStart.month != fEnd.month %}&nbsp;{{ fStart.month }}.{% endif %}</time>
       -
       <time property="endDate" datetime="{{ event.endDate.toISOString() }}">{{ fEnd.day }}.&nbsp;{{ fEnd.month }}.&nbsp;{{ fEnd.year }}</time>
+      {% else %}
+      <time property="startDate" datetime="{{ event.startDate.toISOString() }}">{{ fStart.day }}{% if fStart.month != fEnd.month %}&nbsp;{{ monthName(fStart.month, t.locale) }}{% endif %}</time>
+      &ndash;
+      <time property="endDate" datetime="{{ event.endDate.toISOString() }}">{{ fEnd.day }}&nbsp;{{ monthName(fEnd.month, t.locale) }}&nbsp;{{ fEnd.year }}</time>
+      {% endif %}
     </p>
     <p class="header__location" property="location">{{ event.location }}</p>
   </div>
   <nav>
-    <button class="hamburger" popovertarget="menu" title="Otevřít navigační menu">
+    <button class="hamburger" popovertarget="menu" title="{{ t.header.menuTitle }}">
       <div class="hamburger__bar"></div>
       <div class="hamburger__bar"></div>
       <div class="hamburger__bar"></div>
@@ -180,19 +197,14 @@
 
     <div id="menu" popover>
       <ul>
-        <li><a href="/">Úvod</a></li>
-        {% if info.visible %}
-          <li><a href="/informace/">Důležité informace</a></li>{% endif %}
-        <li><a href="/#vystoupi">Kdo vystoupí</a></li>
-        <li><a href="/novinky/">Novinky</a></li>
-        <li><a href="/#vstupenky">Vstupenky</a></li>
-        {% if lineup.visible %}
-          <li><a href="/#harmonogram">Časový harmonogram</a></li>{% endif %}
-        {% if info.visible %}
-          <li><a href="/informace/#mapa">Mapa</a></li>{% endif %}
-        <li><a href="/historie/">Historie</a></li>
-        <li><a href="/galerie/">Fotogalerie</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
+        {% for item in t.nav %}
+          {% if not item.when or (item.when == "info" and info.visible) or (item.when == "lineup" and lineup.visible) %}
+            <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+          {% endif %}
+        {% endfor %}
+        {#- Druhá jazyková verze: protějšek stránky (alternates), jinak její úvod. #}
+        <li><a href="{{ alternates[otherLang] if alternates else i18n[otherLang].homeUrl }}" hreflang="{{ otherLang }}"
+               lang="{{ otherLang }}" title="{{ t.switchLang.title }}">{{ t.switchLang.label }}</a></li>
       </ul>
     </div>
   </nav>

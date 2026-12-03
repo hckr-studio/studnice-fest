@@ -21,3 +21,7 @@
 - Obsah festivalu, vstupenky, analytika: `src/data/global.mjs` (`analytics.gtmID` = GA4, `analytics.metaPixelID` = Meta Pixel 1493798349349757, stejný dataset jako NFCtron Tickets).
 - Kapely: `src/data/artists/*.md`, fotky `src/cloudinary/artists/`, program `src/data/schedule.json`.
 - Hlavní šablona (hlavička, měřicí kódy): `src/html/layouts/master.njk`.
+- Jazykové verze: česky `/`, anglicky `/en/` (úvod) a `/en/info/` (důležité informace). Obě verze sdílí šablony `src/html/layouts/home.njk` a `layouts/info.njk`; stránka jen nastaví `lang`.
+  - Fakta (termín, ročník `EDITION`, ceny, lineup, odkazy, `practical`) jsou **jen** v `src/data/global.mjs`. Texty jsou ve slovnících `src/data/i18n/cs.mjs` a `en.mjs` (v šablonách proměnná `t`); české texty hero/vibe/lineup zůstávají v `global.mjs`.
+  - Text informací: `src/html/informace/text.md` (CZ) a `src/html/en/info/text.md` (EN) – ceny a odkazy se do nich vkládají proměnnými, nepřepisovat ručně.
+  - Při změně českého textu, který má anglický protějšek, upravit i `en.mjs` / `en/info/text.md`.
