@@ -528,6 +528,7 @@ data.tickets.onsite =
 data.i18n = {
   cs: {
     ...cs,
+    ticketsUrl: data.tickets.url,
     hero: data.hero,
     vibe: data.vibe,
     lineupHeading: data.lineup.heading,

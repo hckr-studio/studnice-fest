@@ -19,8 +19,12 @@ export default (data) => ({
   typoLocale: "en",
   homeUrl: "/en/",
   infoUrl: "/en/info/",
-  // NFCtron then shows the ticket shop in English
-  ticketsQuery: "?locale=en",
+  // Anglická verze předprodeje NFCtron – odvozená z tickets.url v global.mjs
+  // (https://tickets.nfctron.com/en/event/…)
+  ticketsUrl: data.tickets.url.replace(
+    "://tickets.nfctron.com/",
+    "://tickets.nfctron.com/en/"
+  ),
 
   header: {
     logoTitle: "Go to the home page",

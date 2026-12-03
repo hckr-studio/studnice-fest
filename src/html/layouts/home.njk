@@ -65,7 +65,7 @@
       </ol>
       {% if t.hero.text %}<p>{{ t.hero.text }}</p>{% endif %}
       <div>
-        <a href="{{ tickets.url }}{{ t.ticketsQuery }}" class="cta">{{ t.hero.cta }}</a>
+        <a href="{{ t.ticketsUrl }}" class="cta">{{ t.hero.cta }}</a>
       </div>
       {% if t.hero.footer %}<p>{{ t.hero.footer }}</p>{% endif %}
     </section>
@@ -197,7 +197,7 @@
       </header>
       {% set fStart = festivalDay(event.startDate) %}
       {% set fEnd = festivalDay(event.endDate, true) %}
-      <p>{{ t.tickets.intro({ year: fStart.year, start: fStart, end: fEnd, url: tickets.url + t.ticketsQuery }) | safe }}</p>
+      <p>{{ t.tickets.intro({ year: fStart.year, start: fStart, end: fEnd, url: t.ticketsUrl }) | safe }}</p>
 
       <div class="tickets__list">
         {% for wave, items in tickets.waves %}
@@ -217,12 +217,12 @@
               {% for ticket in items %}
                 <div
                   class="tickets__item {{ "tickets__item--disabled" if not isCurrentWave }} {{ "tickets__item--oneday" if ticket.days == 1 }}">
-                  <a href="{{ tickets.url }}{{ t.ticketsQuery }}#{{ ticket.id | urlencode }}">
+                  <a href="{{ t.ticketsUrl }}#{{ ticket.id | urlencode }}">
                     <h3>{{ t.tickets.days(ticket.days) }}</h3>
                     <p>{% if ticket.days > 1 %}{{ t.tickets.wave(wave) | safe }}{% else %}{{ t.tickets.single | safe }}{% endif %}</p>
                     <p>{{ formatNumber(ticket.price, t.locale) }}&nbsp;{{ t.tickets.currency }}</p>
                     {% if isCurrentWave %}
-                      <a href="{{ tickets.url }}{{ t.ticketsQuery }}#{{ ticket.id | urlencode }}" class="button">{{ t.tickets.buy }}</a>
+                      <a href="{{ t.ticketsUrl }}#{{ ticket.id | urlencode }}" class="button">{{ t.tickets.buy }}</a>
                     {% else %}
                       <a href="" class="button">{{ t.tickets.soldOut }}</a>
                     {% endif %}
@@ -232,14 +232,14 @@
               {% if isCurrentWave and tickets.parking %}
                 {% for parking in tickets.parking %}
                   <div class="tickets__item tickets__item--parking {{ "tickets__item--disabled" if parking.soldOut }}">
-                    <a href="{{ tickets.url }}{{ t.ticketsQuery }}#{{ parking.id | urlencode }}">
+                    <a href="{{ t.ticketsUrl }}#{{ parking.id | urlencode }}">
                       <h3>{{ t.tickets.parking }}</h3>
                       <p>{{ (parking["name_" + lang] or parking.name) | processTypography(t.typoLocale) }}</p>
                       <p>{{ formatNumber(parking.price, t.locale) }}&nbsp;{{ t.tickets.currency }}</p>
                       {% if parking.soldOut %}
                         <a href="" class="button">{{ t.tickets.soldOut }}</a>
                       {% else %}
-                      <a href="{{ tickets.url }}{{ t.ticketsQuery }}#{{ parking.id| urlencode }}" class="button">{{ t.tickets.buy }}</a>
+                      <a href="{{ t.ticketsUrl }}#{{ parking.id| urlencode }}" class="button">{{ t.tickets.buy }}</a>
                       {% endif %}
                     </a>
                   </div>

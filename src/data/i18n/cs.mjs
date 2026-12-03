@@ -9,8 +9,6 @@ export default {
   ogLocale: "cs_CZ",
   homeUrl: "/",
   infoUrl: "/informace/",
-  // Parametr přidaný k odkazu na NFCtron (jazyk prodejní stránky)
-  ticketsQuery: "",
 
   header: {
     logoTitle: "Přejít na hlavní stránku",

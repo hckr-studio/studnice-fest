@@ -2,7 +2,7 @@
     src/data/global.mjs (tickets, practical) – don't type them in here. -#}
 ### Tickets
 
-- Tickets are on sale at [NFCtron]({{ tickets.url }}{{ t.ticketsQuery }}): {% for tk in tickets.current %}{{ tk.days }}-day pass for {{ formatNumber(tk.price, "en") }} CZK{% if not loop.last %}, {% endif %}{% endfor %}.
+- Tickets are on sale at [NFCtron]({{ t.ticketsUrl }}): {% for tk in tickets.current %}{{ tk.days }}-day pass for {{ formatNumber(tk.price, "en") }} CZK{% if not loop.last %}, {% endif %}{% endfor %}.
 - If there are any left, tickets at the gate cost {% for tk in tickets.onsite %}{{ formatNumber(tk.price, "en") }} CZK ({{ tk.days }}-day){% if not loop.last %} and {% endif %}{% endfor %}.
 - Please don't buy tickets outside the official sale – only the first person to show a ticket code gets in. To resell or buy a used ticket, use the official [NFCtron Tickets Market]({{ practical.marketUrl }}).
 - Free entry for children under {{ practical.freeEntryHeight }} cm, holders of a ZTP disability card and residents of Studnice (with a valid ID).
@@ -20,7 +20,7 @@
 - The meadow is split into areas for tents, caravans (with electricity), cars, and sleeping in cars or vans.
 - You'll reach the meadow on a forest track shared with people on foot – please drive very carefully.
 - Follow the instructions of the parking staff. Parking right at the grounds is reserved for bands, vendors and crew.
-- Camping is free. Parking costs {{ practical.parking.presale }} CZK in [advance]({{ tickets.url }}{{ t.ticketsQuery }}) or {{ practical.parking.onsite }} CZK on site (cash only).
+- Camping is free. Parking costs {{ practical.parking.presale }} CZK in [advance]({{ t.ticketsUrl }}) or {{ practical.parking.onsite }} CZK on site (cash only).
 - Pack rubber boots and insect repellent, depending on the weather.
 
 ### Paying at the festival
