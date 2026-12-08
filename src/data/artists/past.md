@@ -1,6 +1,6 @@
 ---
 image: past.jpg
-heroLevel: 3
+heroLevel: 2
 genre: experimentální rap · tvrdá elektronika
 origin: Praha
 # YouTube videa: ID z odkazu youtube.com/watch?v=… (první nejsledovanější, druhé novější)
