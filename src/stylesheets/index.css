@@ -550,6 +550,17 @@ section p {
         font-size: 0.75em;
         font-weight: 500;
       }
+
+      /* tablet a desktop: výraznější text pod logy */
+      @media screen and (min-width: 768px) {
+        &[data-level="2"] {
+          font-size: 1.25em;
+        }
+
+        &[data-level="3"] {
+          font-size: 0.95em;
+        }
+      }
     }
 
     li.hero__logos {
