@@ -1,6 +1,6 @@
 ---
 image: tata-bojs-2026.jpg
-heroLevel: 1
+heroLevel: 2
 genre: alternativní rock · pop
 origin: Praha
 # YouTube videa: ID z odkazu youtube.com/watch?v=… (první nejsledovanější, druhé novější)

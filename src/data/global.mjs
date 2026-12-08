@@ -109,10 +109,10 @@ const data = {
     // Popis pro vyhledávače a sdílení – termín se doplní sám (viz dateRange).
     description: (dates) =>
       `Letní hudební festival Studnice Fest je opět tu! V Hlinsku v Čechách se potkáme ${dates}`,
-    artists: ["tata-bojs", "sto-zvirat", "past", "mutanti-hledaj-vychodisko"],
+    artists: ["leap", "tata-bojs", "sto-zvirat", "past", "mutanti-hledaj-vychodisko"],
     // Kapely s hotovou stránkou /kapely/<slug>/, které ještě nejsou v hero
     // ani v lineupu. Zveřejnění = přesunout slug odsud do `artists`.
-    unannounced: ["leap"],
+    unannounced: [],
     stages: {
       main: "Hlavní stage",
       outlook: "Na Vyhlídce",
