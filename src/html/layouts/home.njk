@@ -52,9 +52,22 @@
     </hgroup>
     <section>
       <ol>
+        {% set heroLogos = [] %}
         {% for key in event.artists %}
           {% set artist = collections.artists[key] %}
-          {% if artist.heroLevel %}
+          {% if artist.heroLevel and artist.heroLogo %}{% set _ = heroLogos.push(artist) %}{% endif %}
+        {% endfor %}
+        {% if heroLogos.length %}
+          <li class="hero__logos">
+            {% for artist in heroLogos %}
+              <img src="{{ artist.heroLogo | assetUrl("images") }}" alt="{{ artist.title | striptags }}"
+                   data-level="{{ artist.heroLevel }}" decoding="async">
+            {% endfor %}
+          </li>
+        {% endif %}
+        {% for key in event.artists %}
+          {% set artist = collections.artists[key] %}
+          {% if artist.heroLevel and not artist.heroLogo %}
             <li
               data-level="{{ artist.heroLevel | safe }}">{# <a href="#{{ key }}"> #}{{ artist.title | safe }}{# </a> #}</li>
           {% endif %}

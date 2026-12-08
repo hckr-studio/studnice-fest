@@ -1,6 +1,8 @@
 ---
 image: leap.jpg
 heroLevel: 1
+# Logo v hero sekci (soubor v src/images/, bílé PNG s průhledností); bez něj se zobrazí název textem
+heroLogo: hero-logo-leap.png
 genre: alternativní rock · indie rock
 origin: Londýn, Velká Británie
 # YouTube videa: ID z odkazu youtube.com/watch?v=… (první nejsledovanější, druhé novější)
