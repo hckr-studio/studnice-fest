@@ -573,6 +573,17 @@ section p {
       img:not([data-level="1"]) {
         height: 2.1em;
       }
+
+      /* tablet a desktop: loga o polovinu větší */
+      @media screen and (min-width: 768px) {
+        img[data-level="1"] {
+          height: 2.6em;
+        }
+
+        img:not([data-level="1"]) {
+          height: 3.15em;
+        }
+      }
     }
 
     li.hero__more {
