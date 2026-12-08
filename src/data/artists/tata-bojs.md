@@ -1,8 +1,8 @@
 ---
 image: tata-bojs-2026.jpg
 heroLevel: 2
-# Logo v hero sekci (soubor v src/images/, bílé PNG s průhledností); bez něj se zobrazí název textem
-heroLogo: hero-logo-tata-bojs.png
+# Logo v hero sekci (soubor v src/images/, bílé WebP/PNG s průhledností); bez něj se zobrazí název textem
+heroLogo: hero-logo-tata-bojs.webp
 genre: alternativní rock · pop
 origin: Praha
 # YouTube videa: ID z odkazu youtube.com/watch?v=… (první nejsledovanější, druhé novější)

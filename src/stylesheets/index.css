@@ -421,6 +421,13 @@ body > header {
   }
 }
 
+/* nejmenší telefony (iPhone SE 1. gen. apod.): text nesmí zajet pod logo */
+@media (max-width: 359px) {
+  body > header > div {
+    padding-inline: 6.25rem 2.5rem;
+  }
+}
+
 .header__time {
   font: clamp(1.25rem, 0.5833rem + 2.2222vw, 1.75rem) var(--accented-font);
   margin: 0;
