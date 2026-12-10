@@ -52,6 +52,9 @@
   {% set spotifyPath = "artist/" ~ sp %}
 {% endif %}
 {% set upcomingYear = event.startDate.getFullYear() %}
+
+{# Titulek stránky: kapely letošního ročníku mají v titulku i rok, ostatní zůstávají beze změny #}
+{% block title %}{{ title }} - {{ meta.title }}{% if upcoming %} {{ upcomingYear }}{% endif %}{% endblock %}
 {% set videos = artist.videos or ([artist.video] if artist.video else []) %}
 
 {# Odkazy na sítě: z „links“ v .md, Spotify doplní z profilu interpreta #}
