@@ -14,6 +14,37 @@ links:
   instagram: https://www.instagram.com/leap_the_band/
   facebook: https://www.facebook.com/leaptheband
   youtube: https://www.youtube.com/channel/UCWn5EnX4z-ZhKhk-GBZifcQ
+press:
+  - title: "Britská senzace Leap exkluzivně: Když jedeme do České republiky, maximálně si to užijeme"
+    source: Expres FM
+    type: rozhovor
+    date: červenec 2026
+    url: https://www.expresfm.cz/aktualne/britska-senzace-leap-exkluzivne-kdyz-jedeme-do-ceske-republiky-maximalne-si-to-uzijeme/
+  - title: "Britský kytarový objev Leap si zamilovali Češi. „Tady se fanoušci nestydí!“"
+    source: Headliner.cz
+    type: rozhovor
+    date: leden 2026
+    url: https://news.headliner.cz/novinky/leap-cesti-fanousci-se-nestydi
+  - title: "Britské komety z Leap milují Česko: Yungblud je náš kluk!"
+    source: Headliner.cz
+    type: rozhovor
+    date: říjen 2026
+    url: https://news.headliner.cz/novinky/rozhovor-leap-yungblud-je-nas-kluk
+  - title: Leap byli v Arše+ jako energeťák, který nevyprchá
+    source: Fakker.cz
+    type: report z koncertu
+    date: listopad 2026
+    url: https://fakker.cz/clanek/17945/leap-byli-v-arse-jako-energetak-ktery-nevyprcha/
+  - title: "NAŽIVO: Leap mají rádi rock’n’roll. Ukázali se nejlíp, jak mohli"
+    source: Headliner.cz
+    type: report z koncertu
+    date: listopad 2025
+    url: https://www.headliner.cz/novinky/nazvio-leap-maji-radi-rock-n-roll-ukazali-se-nejlip-jak-mohli
+  - title: "LEAP v Lucerna Music Baru: lasery, šampáňo a chaos přesně jak ho máme rádi"
+    source: Hudební knihovna
+    type: report z koncertu
+    date: listopad 2025
+    url: https://www.hudebniknihovna.cz/leap-v-lucerna-music-baru-lasery-sampano-a-chaos-presne-jak-ho-mame-radi.html
 ---
 
 # Leap

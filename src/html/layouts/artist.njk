@@ -19,6 +19,12 @@
       spotify: https://…
       youtube: https://…
       bandcamp: https://…
+    press:                       # sekce „Napsali o nich“ (články, rozhovory, reporty)
+      - title: Titulek článku
+        source: Headliner.cz
+        type: rozhovor           # volitelné: rozhovor, report, recenze…
+        date: listopad 2025      # volitelné, jak se má zobrazit
+        url: https://…
     ---
     # Jméno kapely
     Popis kapely v markdownu…
@@ -198,6 +204,36 @@
 
       span {
         font: 700 1.1em var(--accented-font);
+      }
+    }
+
+    .artist__press {
+      margin: 1.75em 0 0;
+      padding-block-start: 1.25em;
+      border-block-start: 1px solid var(--blue-background-color);
+
+      h3 {
+        margin: 0 0 0.5em;
+        text-align: start;
+      }
+
+      ul {
+        display: grid;
+        gap: 0.75em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      a {
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      small {
+        display: block;
+        margin-block-start: 0.15em;
+        opacity: 0.75;
       }
     }
 
@@ -423,6 +459,20 @@
                           title="{{ title }}" class="responsive"></lite-youtube>
           </div>
         {% endfor %}
+
+        {% if artist.press and artist.press.length %}
+          <section class="artist__press">
+            <h3>Napsali o nich</h3>
+            <ul>
+              {% for p in artist.press %}
+                <li>
+                  <a href="{{ p.url }}" target="_blank" rel="noopener">{{ p.title }}</a>
+                  <small>{{ p.source }}{% if p.type %} · {{ p.type }}{% endif %}{% if p.date %} · {{ p.date }}{% endif %}</small>
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
 
         {% if upcoming %}
           <p class="artist__tickets">
