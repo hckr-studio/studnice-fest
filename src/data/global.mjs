@@ -12,7 +12,7 @@ const data = {
     metaPixelID: "1493798349349757"
   },
   meta: {
-    title: "Studnice fest",
+    title: "Studnice Fest",
     url: "https://www.studnicefest.cz/"
   },
   hero: {
