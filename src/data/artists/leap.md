@@ -51,6 +51,6 @@ press:
 
 Londýnská čtveřice, která ještě před pár lety hrála v malých klubech a dnes vyprodává koncerty napříč Evropou i za oceánem. Dravé kytary, hutné beaty, refrény, které vám zůstanou v hlavě, a nezaměnitelný hlas frontmana Jacka Scotta. O svých démonech zpívají otevřeně a temné texty u nich vždycky končí obrovskou dávkou naděje.
 
-Přes 100 000 prodaných vstupenek, přes milion posluchačů měsíčně na Spotify a hlavní stage rakouského Nova Rocku vedle Avril Lavigne a Sum 41. Debutová deska Entropy (2025) se dostala do top 10 v několika evropských zemích a hned nato podepsali smlouvu s legendárním Epitaph Records. U nás vyprodali Lucerna Music Bar, na Bludfestu zaplnili stan do posledního místa a pražskou ARCHU+ vyprodali téměř dva měsíce předem.
+S debutovou deskou Entropy (2025) teď jezdí jedno vyprodané turné za druhým. U nás si je fanoušci oblíbili hned od prvního koncertu: po Café V lese a Futuru vyprodali Lucerna Music Bar, na Bludfestu zaplnili stan do posledního místa a pražskou ARCHU+ vyprodali téměř dva měsíce předem.
 
 Naživo k tomu přidávají něco, co se z nahrávek přenést nedá – neskutečnou energii a bezprostřední propojení s publikem. Kdo je už zažil, ví, proč jsme si je na Studnici tolik přáli. A kdo ještě ne, má se v lese na co těšit. 🌲
