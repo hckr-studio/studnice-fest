@@ -13,6 +13,27 @@ links:
   facebook: https://www.facebook.com/mutantihledajvychodisko/
   youtube: https://www.youtube.com/@mutantihledajvychodisko7432
   bandcamp: https://mutantihledajvychodisko.bandcamp.com
+press:
+  - title: 'Mutanti hledaj východisko: Baví nás balancovat na okraji věcí, žánrů a stylů'
+    source: Musicserver.cz
+    type: rozhovor
+    date: prosinec 2025
+    url: https://musicserver.cz/clanek/77759/mutanti-hledaj-vychodisko-bavi-nas-balancovat-na-okraji-veci-zanru-a-stylu/
+  - title: 'Mutanti hledaj východisko: Děsí nás přehlcenost informačním bordelem'
+    source: iReport.cz
+    type: rozhovor
+    date: prosinec 2025
+    url: https://www.ireport.cz/clanky/rozhovory/rozhovor-mutanti-hledaj-vychodisko-desi-nas-prehlcenost-informacnim-bordelem-ztraci-se-podstatne-informace
+  - title: 'Žijeme v totálním přehlcení. Pro mainstream jsme divní, říká Konvalinka z Mutantů'
+    source: Aktuálně.cz
+    type: videorozhovor
+    date: prosinec 2025
+    url: https://video.aktualne.cz/spotlight/zijeme-v-totalnim-prehlceni-pro-mainstream-jsme-divni-rika-k/r~47af5494d05811f09a9dac1f6b220ee8/
+  - title: 'Na kafe s Davidem Pomahačem #138: Jiří Konvalinka (Mutanti hledaj východisko)'
+    source: Frontman.cz
+    type: rozhovor
+    date: říjen 2025
+    url: https://www.frontman.cz/na-kafe-s-davidem-pomahacem-138-jiri-konvalinka-mutanti-hledaj-vychodisko
 ---
 
 # Mutanti hledaj východisko

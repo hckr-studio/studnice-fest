@@ -12,6 +12,22 @@ links:
   instagram: https://www.instagram.com/stozvirat_official/
   facebook: https://www.facebook.com/stozvirat/
   youtube: https://www.youtube.com/channel/UCLlmosT9hRThf5DotAPgjYA
+press:
+  - title: '„Aby se to líbilo Jeníkovi.“ Sto zvířat pokřtí první desku bez kapelníka'
+    source: Seznam Zprávy
+    type: článek
+    date: listopad 2026
+    url: https://www.seznamzpravy.cz/clanek/kultura-sto-zvirat-zadna-poezie-lucerna-music-bar-321841
+  - title: 'Nebude to „Žádná poezie“. Sto zvířat hledají po smrti frontmana cestu, jak dál'
+    source: Musicserver.cz
+    type: recenze
+    date: listopad 2026
+    url: https://musicserver.cz/clanek/80223/sto-zvirat-zadna-poezie/
+  - title: 'NAŽIVO: Život je burza špatných nápadů. Sto zvířat sází na ty dobré'
+    source: Headliner.cz
+    type: report z koncertu
+    date: prosinec 2026
+    url: https://www.headliner.cz/novinky/nazivo-sto-zvirat
 ---
 
 # Sto zvířat
