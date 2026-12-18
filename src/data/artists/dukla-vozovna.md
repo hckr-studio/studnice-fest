@@ -3,6 +3,8 @@ image: dukla-vozovna.jpg
 heroLevel: 3
 genre: folk-punk · punk rock
 origin: Pardubice
+# Hráli na všech ročnících od roku 2004; historie (global.mjs) u 2005–2012 nemá úplný lineup
+years: [2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012]
 
 # YouTube videa: ID z odkazu youtube.com/watch?v=… (první nejsledovanější, druhé novější)
 videos: ["wSSApXR-pgg", "c1Ty7azDHyY"]
