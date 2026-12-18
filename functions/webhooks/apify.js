@@ -14,14 +14,28 @@ async function saveAllNewsIndex(env, allNews) {
   return items;
 }
 
+// APIFY_TOKEN may be stored as the bare token ("apify_api_…") or with the
+// "Bearer " prefix; Apify expects "Authorization: Bearer <token>".
+function apifyAuthHeader(token = "") {
+  const t = token.trim();
+  return /^bearer\s/i.test(t) ? t : `Bearer ${t}`;
+}
+
 async function fetchScrapeResults(env, defaultDatasetId) {
   const resp = await fetch(
     `https://api.apify.com/v2/datasets/${defaultDatasetId}/items`,
     {
-      headers: { Authorization: env.APIFY_TOKEN }
+      headers: { Authorization: apifyAuthHeader(env.APIFY_TOKEN) }
     }
   );
+  if (!resp.ok) {
+    const detail = (await resp.text()).slice(0, 300);
+    throw new Error(`Apify ${resp.status}: ${detail}`);
+  }
   const items = await resp.json();
+  if (!Array.isArray(items)) {
+    throw new Error("Apify: unexpected dataset response");
+  }
   // ignore updates without text
   return items.filter((x) => x.text);
 }
@@ -56,7 +70,13 @@ export async function onRequestPost({ env, request }) {
   if (!defaultDatasetId) {
     return new Response("Dataset not found", { status: 404 });
   }
-  const items = await fetchScrapeResults(env, defaultDatasetId);
+  let items;
+  try {
+    items = await fetchScrapeResults(env, defaultDatasetId);
+  } catch (err) {
+    console.error(err.message);
+    return new Response(err.message, { status: 502 });
+  }
   const allNews = await getAllNewsIndex(env);
   updateNewsIndex(allNews, items);
   await saveAllNewsIndex(env, allNews);
