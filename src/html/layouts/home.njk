@@ -52,8 +52,10 @@
     </hgroup>
     <section>
       <ol>
+        {# Pořadí v hero: event.heroOrder (když je), jinak pořadí lineupu #}
+        {% set heroKeys = event.heroOrder or event.artists %}
         {% set heroLogos = [] %}
-        {% for key in event.artists %}
+        {% for key in heroKeys %}
           {% set artist = collections.artists[key] %}
           {% if artist.heroLevel and artist.heroLogo %}{% set _ = heroLogos.push(artist) %}{% endif %}
         {% endfor %}
@@ -65,7 +67,7 @@
             {% endfor %}
           </li>
         {% endif %}
-        {% for key in event.artists %}
+        {% for key in heroKeys %}
           {% set artist = collections.artists[key] %}
           {% if artist.heroLevel and not artist.heroLogo %}
             <li
