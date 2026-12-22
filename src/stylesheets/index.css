@@ -606,11 +606,22 @@ section p {
       opacity: 0.9;
     }
 
+    /* ZWSP před odrážkou = místo pro zalomení; jméno se nedělí (úroveň 2),
+       odrážku na začátku řádku skryje skript v home.njk */
     li[data-level="2"] + li[data-level="2"]::before,
     li[data-level="3"] + li[data-level="3"]::before {
-      content: "•";
+      content: "\200B•";
       display: inline;
       padding-inline: 0.25em 0.4em;
+    }
+
+    li[data-level="2"] .hero__name {
+      white-space: nowrap;
+    }
+
+    li[data-level].is-line-start.is-line-start::before {
+      content: "\200B";
+      padding-inline: 0;
     }
 
     li[data-level="1"] + li[data-level="2"]::before,

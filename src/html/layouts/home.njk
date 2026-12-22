@@ -71,13 +71,32 @@
           {% set artist = collections.artists[key] %}
           {% if artist.heroLevel and not artist.heroLogo %}
             <li
-              data-level="{{ artist.heroLevel | safe }}">{# <a href="#{{ key }}"> #}{{ artist.title | safe }}{# </a> #}</li>
+              data-level="{{ artist.heroLevel | safe }}"><span class="hero__name">{{ artist.title | safe }}</span></li>
           {% endif %}
         {% endfor %}
         {% if t.moreSoon %}
           <li class="hero__more">{{ t.moreSoon }}</li>
         {% endif %}
       </ol>
+      <script>
+        /* Odrážka „•“ na začátku nového řádku v hero sekci se skryje */
+        (() => {
+          const ol = document.currentScript.previousElementSibling;
+          const mark = () => {
+            const lis = [...ol.querySelectorAll("li[data-level]")];
+            lis.forEach((li) => li.classList.remove("is-line-start"));
+            for (let i = 1; i < lis.length; i++) {
+              if (lis[i].dataset.level !== lis[i - 1].dataset.level) continue;
+              const a = (lis[i - 1].querySelector(".hero__name") || lis[i - 1]).getClientRects();
+              const b = (lis[i].querySelector(".hero__name") || lis[i]).getClientRects();
+              if (a.length && b.length && b[0].top - a[a.length - 1].top > 5) lis[i].classList.add("is-line-start");
+            }
+          };
+          mark();
+          document.fonts?.ready.then(mark);
+          if ("ResizeObserver" in window) new ResizeObserver(mark).observe(ol);
+        })();
+      </script>
       {% if t.hero.text %}<p>{{ t.hero.text }}</p>{% endif %}
       <div>
         <a href="{{ t.ticketsUrl }}" class="cta">{{ t.hero.cta }}</a>
