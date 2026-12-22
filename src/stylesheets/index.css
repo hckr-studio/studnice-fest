@@ -774,11 +774,9 @@ section p {
     grid-row: span 8;
   }
 
+  /* Celý text příspěvku – dřív se každý odstavec uřízl na 7.5em uprostřed věty */
   article + article p {
     font-size: 1em;
-    max-height: 7.5em;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   /* Mobil: novinky pod sebou – první velká, další jako řádky s náhledem vlevo */
@@ -803,7 +801,6 @@ section p {
       p {
         margin-block: 0 0.4em;
         font-size: 0.95em;
-        max-height: 6.2em;
       }
 
       img {
