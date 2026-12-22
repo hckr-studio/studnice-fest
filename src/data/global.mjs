@@ -112,7 +112,7 @@ const data = {
     artists: ["leap", "tata-bojs", "sto-zvirat", "past", "mutanti-hledaj-vychodisko", "moimir-papalescu-and-the-nihilists", "dukla-vozovna"],
     // Kapely s hotovou stránkou /kapely/<slug>/, které ještě nejsou v hero
     // ani v lineupu. Zveřejnění = přesunout slug odsud do `artists`.
-    unannounced: [],
+    unannounced: ["michal-horak"],
     stages: {
       main: "Hlavní stage",
       outlook: "Na Vyhlídce",
