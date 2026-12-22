@@ -40,4 +40,4 @@ Písničkář z Hradce Králové, který píše o věcech, co ho baví, a doprov
 
 Má za sebou čtyři studiová alba, od Michalova cédéčka (2019) přes Michalbum až po zlatou desku Ideální čas se nezbláznit (2023). Novinka Jsem asi boomer je zatím jeho nejpestřejší a sám o ní mluví jako o splněném snu, hlavně kvůli hostům: Radůza, Vypsaná fiXa, Kato, Slavíček nebo Sandra Nováková. K desce odehrál svůj zatím největší samostatný koncert ve Foru Karlín.
 
-Naživo zvládne cokoli: hraje sám, s kapelou i s filharmonií. Na Studnici se představí poprvé a my se těšíme na pořádnou dávku vtipu, pohody a společného zpívání v lese. 🌲
+Naživo si se stejnou lehkostí střihne koncert sám s kytarou, s kapelou i s filharmonií. Na Studnici se představí vůbec poprvé: v sobotu odpoledne rozezpívá náš les a společně zjistíme, kdo z nás je vlastně boomer. 🌲
