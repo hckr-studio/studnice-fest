@@ -1,4 +1,5 @@
 ---
+image: michal-horak.jpg
 genre: písničkář · folk · pop
 origin: Hradec Králové
 # YouTube videa: ID z odkazu youtube.com/watch?v=… (první nejsledovanější, druhé novější)
