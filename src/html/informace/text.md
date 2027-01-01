@@ -1,17 +1,11 @@
 {# Ceny, termíny a odkazy se doplňují z src/data/global.mjs – v textu je nepřepisovat. #}
 ### Podrobněji ke vstupenkám
 
-- Vstupenky jsou stále dostupné v [předprodeji]({{ tickets.url }}) za {% for tk in tickets.current %}{{ formatNumber(tk.price) }} Kč {{ tk.days }}-denní{% if not loop.last %} a {% endif %}{% endfor %}.
-- Na místě vstupenky budou (pokud se nevyprodají předem) za {% for tk in tickets.onsite %}{{ formatNumber(tk.price) }} Kč {% if tk.days > 1 %}({{ tk.days }}-denní){% else %}na jeden den{% endif %}{% if not loop.last %} a {% endif %}{% endfor %}. Nyní je prodáno cca 90 % celofestivalových vstupenek a do vyprodání budou dostupné v síti NFCtron.
+- Vstupenky jsou stále dostupné v [předprodeji]({{ tickets.url }}) za {% for tk in tickets.current %}{{ formatNumber(tk.price) }} Kč {{ tk.days }}-denní{% if not loop.last %} a {% endif %}{% endfor %}. Vzhledem k posledím vyprodaným ročníkům předpokládáme, že to bude obdobné i letos.
+- Na místě vstupenky budou (pokud se nevyprodají předem) za {% for tk in tickets.onsite %}{{ formatNumber(tk.price) }} Kč {% if tk.days > 1 %}({{ tk.days }}-denní){% else %}na jeden den{% endif %}{% if not loop.last %} a {% endif %}{% endfor %}. Vstupenky budou do vyprodání dostupné v síti NFCtron.
 - Nedoporučujeme kupovat vstupenky mimo oficiální předprodej (na vstupenku se stejným kódem bude vpuštěn pouze návštěvník, který ji
   předloží jako první). Případně doporučujeme využít oficiální [NFCtron Tickets Market]({{ practical.marketUrl }})
 - Vstup zdarma pro děti do {{ practical.freeEntryHeight }} cm, ZTP a obyvatele Studnic u Hlinska (po předložení platného OP).
-
-### Extra čtvrteční večírek
-- Na čtvrteční večírek můžete přijít s jakoukoliv platnou vstupenkou na letošní Studnici (celofestivalová/jednodenní).
-- Samostatné vstupenky jen na čtvrtek neprodáváme - extra čtvrteční večírek je hlavně oslava 20. Studnice jako poděkování dobrovolníkům a fanouškům našeho festivalu.
-- Parkování platí na celé 3 dny.
-- Vstupné na čtvrteční warm-up bude dobrovolné a pokud se vám tenhle narozeninový bonus líbí, budeme moc rádi, když nám na místě přispějete libovolnou částkou.
 
 ### Doprava
 
@@ -33,12 +27,12 @@
   ostatním návštěvníkům.
 - Parkování na místě bude organizováno pořadateli, dbejte prosím jejich instrukcí a doporučení.
 - Přímo u areálu je parkování zakázáno (bude sloužit pouze pro kapely, stánkaře a pořadatele).
-- Stanování je zdarma, parkování za {{ practical.parking.presale }} Kč v [předprodeji]({{ tickets.url }}), {{ practical.parking.onsite }} Kč na místě (platba v hotovosti) - dostanete samolepku na sklo.
-- Nově jsme domluvili možnost sprch v rámci [fotbalového hřiště v Hlinsku](https://mapy.com/s/barufasalu) což je něco málo přes 2 km - přesné info, mapu a podmínky ještě upřesníme. Předběžně budou pro nás sprchy dostupné v pátek 10–13h a v sobotu 13–15h (po skončení fotbalového zápasu).
+- Cena kempu bude upřesněna, parkování za {{ practical.parking.presale }} Kč v [předprodeji]({{ tickets.url }}), {{ practical.parking.onsite }} Kč na místě (platba v hotovosti) - dostanete samolepku na sklo.
+- Informace ke sprchám upřesníme.
 
 ### Platby v rámci areálu
 
-Letošní Studnice bude typicky “cashless” se systémem NFCtron. A kredit si můžete samozřejmě [dobít předem]({{ practical.passUrl }}), pokud jste tak už neudělali. Všechny transakce vč. náramku jsou zcela zdarma! Nově bude i možnost si dobít náramek v aplikaci NFCtron platební kartou a nemusíte tak vůbec na dobíjecí místo. 
+Studnice je typicky “cashless” se systémem NFCtron. A kredit si můžete samozřejmě [dobít předem]({{ practical.passUrl }}), pokud jste tak už neudělali. Všechny transakce vč. náramku jsou zcela zdarma! Nově bude i možnost si dobít náramek v aplikaci NFCtron platební kartou a nemusíte tak vůbec na dobíjecí místo. 
 
 #### Jak to typicky probíhá?
 
